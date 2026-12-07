@@ -85,6 +85,12 @@ services:
     command: /bin/true
     networks: [inginious]
 
+  algviz-grader:
+    image: inginious-graders/algorithm-lab
+    build: graders/algviz-grader
+    command: /bin/true
+    networks: [inginious]
+
   c-grader:
     profiles: [ntnu-graders]
     image: inginious-graders/c-grader
