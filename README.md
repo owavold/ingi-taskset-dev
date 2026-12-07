@@ -55,7 +55,8 @@ frontend and both agents, independently of `TASKS_DIR`. Start/rebuild with
 
 <http://localhost:8080/course/algorithm-lab/bucket-sort>
 
-Complete the Python TODOs and choose **Run & visualize**. Each run is a normal,
+Complete the Python TODOs and press the play button (with no recording to play, it runs
+the code first). Each run is a normal,
 graded INGInious submission. Previous, Next, Play, and the timeline
 controls replay its public-example operations. Editing the code stops playback
 and clears the old trace; run again to visualize the edited version. Saved traces

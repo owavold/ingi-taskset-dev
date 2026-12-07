@@ -2,7 +2,7 @@
 (function () {
     const PLAY_DELAY = 600, SLIDE_MS = 420;
     const MAX_TRACE_EVENTS = 402, MAX_CARDS = 100, DEFAULT_BUCKET_COUNT = 3;
-    const STALE_CODE_MESSAGE = 'Code changed. Run & visualize again to update playback.';
+    const STALE_CODE_MESSAGE = 'Code changed. Press play to run it again.';
     const DEBUG_STORAGE_KEY = 'algviz.debug';
     // Which lines of the course pseudocode each recorded step belongs to.
     const PSEUDO_LINES = {
@@ -75,12 +75,6 @@
             // CodeMirror may be mounted after this problem is initialized.
             this.editorObserver = new MutationObserver(() => this.bindEditor());
             this.editorObserver.observe(root, {childList: true, subtree: true});
-            this.q('.av-run').onclick = () => {
-                this.autoplay = true;
-                this.invalidate('Running your code and tests…');
-                document.querySelectorAll('.CodeMirror').forEach(el => el.CodeMirror.save());
-                submitTask(false);
-            };
             this.q('.av-prev').onclick = () => this.seek(this.position - 1);
             this.q('.av-next').onclick = () => this.seek(this.position + 1);
             this.q('.av-timeline').oninput = e => this.seek(Number(e.target.value));
@@ -92,7 +86,8 @@
                 storage.write(DEBUG_STORAGE_KEY, on ? 'on' : 'off');
                 this.showValues(this.position ? this.events[this.position - 1] : null);
             };
-            this.q('.av-play').onclick = () => this.timer ? this.pause() : this.play();
+            // Without a trace to play, the play button runs the code first (a graded submission) and then plays it.
+            this.q('.av-play').onclick = () => this.timer ? this.pause() : this.events.length ? this.play() : this.run();
             this.render();
         }
         code() {
@@ -114,6 +109,12 @@
             this.q('.av-status').textContent = message;
             this.render();
         }
+        run() {
+            this.autoplay = true;
+            this.invalidate('Running your code and tests…');
+            document.querySelectorAll('.CodeMirror').forEach(el => el.CodeMirror.save());
+            submitTask(false);
+        }
         play() {
             if (!this.events.length) return;
             if (this.position === this.events.length) this.position = 0;
@@ -128,9 +129,15 @@
         }
         pause() { clearTimeout(this.timer); this.timer = null; this.setPlayButton(false); }
         setPlayButton(playing) {
-            const button = this.q('.av-play'), label = playing ? 'Pause' : 'Play';
+            const button = this.q('.av-play'), label = playing ? 'Pause' : this.events.length ? 'Play' : 'Run & visualize';
             button.title = label; button.setAttribute('aria-label', label);
-            button.querySelector('i').className = 'fa ' + (playing ? 'fa-pause' : 'fa-play');
+            // Rerun + play when pressing it runs the code first; a plain play icon when there is a recording to play.
+            const icons = playing ? ['fa-pause'] : this.events.length ? ['fa-play'] : ['fa-repeat', 'fa-play'];
+            if (button.dataset.icons !== icons.join()) {
+                button.dataset.icons = icons.join();
+                button.replaceChildren(...icons.map(icon => { const i = element('i', 'fa ' + icon); i.setAttribute('aria-hidden', 'true'); return i; }));
+                button.classList.toggle('av-rerun', icons.length > 1);
+            }
         }
         seek(n) { this.pause(); this.position = Math.max(0, Math.min(n, this.events.length)); this.render(); }
         sameCode(code) {
@@ -142,7 +149,7 @@
             this.pause();
             this.bindEditor();
             if (!this.sameCode(data.code)) {
-                this.invalidate('This recording is from different or older code. Run & visualize again to update playback.');
+                this.invalidate('This recording is from different or older code. Press play to run it again.');
                 return;
             }
             if (!Array.isArray(data.events) || data.events.length > MAX_TRACE_EVENTS) throw Error('Invalid trace');
@@ -232,7 +239,7 @@
             this.q('.av-timeline').max = this.events.length; this.q('.av-timeline').value = this.position;
             this.q('.av-prev').disabled = this.position === 0;
             this.q('.av-next').disabled = this.position === this.events.length;
-            this.q('.av-play').disabled = !hasTrace;
+            this.setPlayButton(Boolean(this.timer));
             this.q('.av-timeline').disabled = !hasTrace;
         }
         renderBoard() {
@@ -265,7 +272,7 @@
     }
     window.studio_init_template_algviz = function(well,pid,problem) { studio_init_template_code(well,pid,problem); };
     window.load_input_algviz = function(id,key,input) { load_input_code(id,key,input); const player = getPlayer(key);
-        player?.invalidate('Run & visualize to record this code, or select a saved submission.');
+        player?.invalidate('Press play to run this code, or select a saved submission.');
         player?.restore();
     };
     window.load_feedback_algviz = function(key,content) {

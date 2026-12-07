@@ -24,7 +24,7 @@ const assert = require('node:assert/strict');
 `;
         const edit = code => page.evaluate(code => document.querySelector('.CodeMirror').CodeMirror.setValue(code), code);
         await edit(source);
-        await page.locator('.av-run').click();
+        await page.locator('.av-play').click();
         await page.waitForFunction(() => document.querySelector('.av-status').textContent.includes('7/7 tests passed'), {}, {timeout: 65000});
         assert.equal(await page.locator('.av-play').isEnabled(), true);
         // A fresh run starts playing by itself.
@@ -32,13 +32,15 @@ const assert = require('node:assert/strict');
         assert.equal(await page.locator('.av-play').getAttribute('aria-label'), 'Pause');
         await edit(source.replace('    for i in range(n):\n        insertion_sort(B[i])\n', ''));
         assert.match(await page.locator('.av-status').innerText(), /Code changed/);
-        for (const selector of ['.av-play', '.av-next', '.av-prev', '.av-timeline']) {
+        for (const selector of ['.av-next', '.av-prev', '.av-timeline']) {
             assert.equal(await page.locator(selector).isDisabled(), true, selector);
         }
+        // Without a trace, play runs the code instead.
+        assert.equal(await page.locator('.av-play').getAttribute('aria-label'), 'Run & visualize');
         await page.waitForTimeout(1000);
         assert.equal(await page.locator('.av-step').innerText(), '0 / 0');
         assert.equal(await page.locator('.av-output .av-card').count(), 0);
-        await page.locator('.av-run').click();
+        await page.locator('.av-play').click();
         await page.waitForFunction(() => document.querySelector('.av-status').textContent.includes('Sort each bucket'), {}, {timeout: 65000});
         assert.equal(await page.locator('.av-play').isEnabled(), true);
         await page.locator('.av-timeline').evaluate(el => { el.value = el.max; el.dispatchEvent(new Event('input')); });
@@ -55,7 +57,7 @@ def insertion_sort(bucket):
             swap(bucket, j - 1, j)
             j -= 1
 `);
-        await page.locator('.av-run').click();
+        await page.locator('.av-play').click();
         await page.waitForFunction(() => document.querySelector('.av-status').textContent.includes('7/7 tests passed'), {}, {timeout: 65000});
         await page.locator('.av-timeline').evaluate(el => { el.value = el.max; el.dispatchEvent(new Event('input')); });
         const customOutput = await page.locator('.av-output .av-card').evaluateAll(cards => cards.map(card => Number(card.dataset.value)));

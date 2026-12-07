@@ -18,7 +18,6 @@
             <!-- A button, not a checkbox: INGInious blocks submitting while any form checkbox is unchecked. -->
             <button type="button" class="av-debug" role="switch" aria-checked="false"><span class="av-switch"></span>Debug: show variable values</button>
             {{ code_input | safe }}
-            <button type="button" class="btn btn-primary av-run" title="Run your code, submit it and play the visualization"><i class="fa fa-play-circle" aria-hidden="true"></i> Run &amp; visualize</button>
             <details><summary>Operation reference</summary><p class="av-ref-note">Simplified versions of the provided functions. The real ones also record every step for the board.</p><pre class="av-ref"><code># A[i] is a card: a number from 1 to 9 (the pseudocode's A[i] is this / 10).
 # Equal numbers are separate cards, so pass elements of A to insert and compare,
 # not results of calculations.
@@ -54,13 +53,13 @@ def swap(bucket, i, j):
 # Change the order only with swap, so the board can show it.</code></pre></details>
         </div>
         <div class="av-board"><h3>02 / Follow the cards</h3>
-            <div class="av-status" role="status" aria-live="polite">Complete the TODOs, then run your code.</div>
+            <div class="av-status" role="status" aria-live="polite">Complete the TODOs, then press play to run your code.</div>
             <div class="av-zone-label">INPUT DECK</div><div class="av-input av-cards"></div>
             <div class="av-buckets"></div>
             <div class="av-zone-label">SORTED OUTPUT</div><div class="av-output av-cards"></div>
             <div class="av-controls">
                 <button type="button" class="av-prev" title="Previous step" aria-label="Previous step"><i class="fa fa-step-backward" aria-hidden="true"></i></button>
-                <button type="button" class="av-play" title="Play" aria-label="Play"><i class="fa fa-play" aria-hidden="true"></i></button>
+                <button type="button" class="av-play av-rerun" title="Run &amp; visualize" aria-label="Run &amp; visualize" data-icons="fa-repeat,fa-play"><i class="fa fa-repeat" aria-hidden="true"></i><i class="fa fa-play" aria-hidden="true"></i></button>
                 <button type="button" class="av-next" title="Next step" aria-label="Next step"><i class="fa fa-step-forward" aria-hidden="true"></i></button>
             </div>
             <label class="av-timeline-label">Operation <span class="av-step">0 / 0</span><input class="av-timeline" type="range" min="0" max="0" value="0" aria-label="Playback operation"></label>
