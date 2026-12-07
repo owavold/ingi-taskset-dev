@@ -437,3 +437,19 @@ class DisplayableInformationBox(InformationBox, DisplayableProblem):
     @classmethod
     def show_editbox_templates(cls, key, language):
         return ""
+
+
+class DisplayableAlgVizProblem(DisplayableCodeProblem):
+    """Code input with deterministic playback of grader-provided operations."""
+
+    @classmethod
+    def get_type(cls):
+        return "algviz"
+
+    @classmethod
+    def get_type_name(cls, language):
+        return "Algorithm visualization (Python)"
+
+    def show_input(self, language, seed):
+        return render_template("ntnu_problem_types/algviz.html", pid=self.get_id(),
+                               code_input=super().show_input(language, seed))

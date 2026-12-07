@@ -1,0 +1,70 @@
+<section class="algviz" data-kind="buckets" data-problem="{{ pid }}" aria-label="Bucket sort laboratory">
+    <div class="av-heading"><div><span class="av-eyebrow">ALGORITHM LAB</span><h2>Bucket sort on cards</h2><p>With visualization</p></div></div>
+    <div class="av-layout">
+        <div class="av-code">
+            <div class="av-pseudo" aria-label="Pseudocode">
+                <div class="av-pseudo-title">BUCKET-SORT(A, n)</div>
+                <div data-line="1"><i>1</i>let B[0 : n – 1] be a new array</div>
+                <div data-line="2"><i>2</i>for i = 0 to n – 1</div>
+                <div data-line="3"><i>3</i><span class="av-ind">make B[i] an empty list</span></div>
+                <div data-line="4"><i>4</i>for i = 1 to n</div>
+                <div data-line="5"><i>5</i><span class="av-ind">insert A[i] into list B[⌊n · A[i]⌋]</span></div>
+                <div data-line="6"><i>6</i>for i = 0 to n – 1</div>
+                <div data-line="7"><i>7</i><span class="av-ind">sort list B[i] with insertion sort</span></div>
+                <div data-line="8"><i>8</i>concatenate the lists B[0], B[1], … , B[n – 1] together in order</div>
+                <div data-line="9"><i>9</i>return the concatenated lists</div>
+            </div>
+            <h3>Write your implementation</h3>
+            <!-- A button, not a checkbox: INGInious blocks submitting while any form checkbox is unchecked. -->
+            <button type="button" class="av-debug" role="switch" aria-checked="false"><span class="av-switch"></span>Debug: show variable values</button>
+            {{ code_input | safe }}
+            <button type="button" class="btn btn-primary av-run" title="Run your code, submit it and play the visualization"><i class="fa fa-play-circle" aria-hidden="true"></i> Run &amp; visualize</button>
+            <details><summary>Operation reference</summary><p class="av-ref-note">Simplified versions of the provided functions. The real ones also record every step for the board.</p><pre class="av-ref"><code># A[i] is a card: a number from 1 to 9 (the pseudocode's A[i] is this / 10).
+# Equal numbers are separate cards, so pass elements of A to insert and compare,
+# not results of calculations.
+
+def create_bucket(label=None):
+    # Make exactly n buckets. label only changes the name on the board.
+    return []
+
+def insert(card, bucket):
+    # "insert A[i] into list B[...]"
+    bucket.append(card)
+
+def insertion_sort(bucket):
+    # Provided: sorts the bucket with compare and swap.
+    # Define your own insertion_sort(bucket) to replace it (optional challenge).
+    ...
+
+def concatenate(buckets):
+    # Pass B in index order. It does not sort anything.
+    result = []
+    for bucket in buckets:
+        result += bucket
+    return result
+
+def compare(a, b):
+    # 1 if a belongs after b, -1 if before, 0 if equal.
+    return (a &gt; b) - (a &lt; b)
+
+def swap(bucket, i, j):
+    bucket[i], bucket[j] = bucket[j], bucket[i]
+
+# len(bucket) and bucket[i] work as on a normal list.
+# Change the order only with swap, so the board can show it.</code></pre></details>
+        </div>
+        <div class="av-board"><h3>02 / Follow the cards</h3>
+            <div class="av-status" role="status" aria-live="polite">Complete the TODOs, then run your code.</div>
+            <div class="av-zone-label">INPUT DECK</div><div class="av-input av-cards"></div>
+            <div class="av-buckets"></div>
+            <div class="av-zone-label">SORTED OUTPUT</div><div class="av-output av-cards"></div>
+            <div class="av-controls">
+                <button type="button" class="av-prev" title="Previous step" aria-label="Previous step"><i class="fa fa-step-backward" aria-hidden="true"></i></button>
+                <button type="button" class="av-play" title="Play" aria-label="Play"><i class="fa fa-play" aria-hidden="true"></i></button>
+                <button type="button" class="av-next" title="Next step" aria-label="Next step"><i class="fa fa-step-forward" aria-hidden="true"></i></button>
+            </div>
+            <label class="av-timeline-label">Operation <span class="av-step">0 / 0</span><input class="av-timeline" type="range" min="0" max="0" value="0" aria-label="Playback operation"></label>
+            <p class="av-explanation" aria-live="polite">Your operation trace will appear here.</p>
+        </div>
+    </div>
+</section>

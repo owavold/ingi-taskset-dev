@@ -2,6 +2,7 @@ __version__ = "0.1"
 
 from .problems import (
     DisplayableAlgCodeProblem,
+    DisplayableAlgVizProblem,
     DisplayableWeightedMultipleChoiceProblem,
     DisplayableTextProblem,
     DisplayableInformationBox,
@@ -124,4 +125,12 @@ def init(plugin_manager, client, plugin_config):
     # )
     # course_factory.get_task_factory().add_problem_type(DisplayableExactProblem)
 
+    plugin_manager.add_hook(
+        "javascript_header",
+        lambda: request.url_root + "plugins/ntnu_problem_types/static/algviz.js",
+    )
+    plugin_manager.add_hook(
+        "css",
+        lambda: request.url_root + "plugins/ntnu_problem_types/static/algviz.css",
+    )
     directives.register_directive("alghint", HintRole)
