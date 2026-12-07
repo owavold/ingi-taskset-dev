@@ -1,0 +1,38 @@
+name: 'Bucket sort · watch your code work'
+author: Algorithm Lab
+accessible: true
+order: 0
+context: 
+environment_id: algorithm-lab
+environment_type: docker
+environment_parameters:
+    limits: {time: '35', memory: '256', output: '2'}
+    network_grading: false
+limits: {time: '35', memory: '256', output: '2'}
+problems:
+    sort:
+        type: algviz
+        name: ''
+        language: python
+        header: ''
+        default: |
+            def bucket_sort(A, n):
+                B = []
+                for i in range(n):
+                    B.append(create_bucket())
+
+                for i in range(len(A)):
+                    index = 0  # TODO
+                    insert(A[i], B[index])
+
+                for i in range(n):
+                    pass  # TODO: Sort all buckets with insertion_sort(bucket)
+
+                return concatenate(B)
+
+            # Optional: write your own insertion_sort; it replaces the provided one.
+            # Tools: len(bucket), bucket[i], compare(a, b), swap(bucket, i, j).
+            # compare(a, b) > 0 means a belongs after b.
+            #
+            # def insertion_sort(bucket):
+            #     ...

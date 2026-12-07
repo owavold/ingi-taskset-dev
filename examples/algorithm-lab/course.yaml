@@ -1,0 +1,21 @@
+name: Algorithm Lab
+admins: [superadmin]
+accessible: true
+registration: true
+registration_password: null
+registration_ac: null
+registration_ac_list: []
+allow_unregister: true
+use_classrooms: false
+task_dispenser: toc
+dispenser_data:
+    config:
+        bucket-sort:
+            accessibility: true
+            evaluation_mode: best
+            group_submission: false
+            no_stored_submissions: 0
+    toc:
+    - title: Interactive sorting
+      tasks_list: [bucket-sort]
+      config: {closed: false, hidden_if_empty: false}

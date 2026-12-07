@@ -37,6 +37,7 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - ${TASKS_DIR}:/inginious/tasks
+      - ./examples/algorithm-lab:/inginious/tasks/algorithm-lab:ro
       - ./data/backups:/inginious/backups
       # Path must match on host and in the agent: grading containers are siblings
       - /tmp/agent_data/:/tmp/agent_data/
@@ -49,6 +50,7 @@ services:
     command: sh -c "python3 -m inginious.scripts.agent_mcq $$BACKEND"
     volumes:
       - ${TASKS_DIR}:/inginious/tasks
+      - ./examples/algorithm-lab:/inginious/tasks/algorithm-lab:ro
       - ./data/backups:/inginious/backups
       - /tmp/agent_data/:/tmp/agent_data/
 
@@ -67,6 +69,7 @@ services:
     volumes:
       - ./configuration.yaml:/inginious/configuration.yaml:ro
       - ${TASKS_DIR}:/inginious/tasks:rw
+      - ./examples/algorithm-lab:/inginious/tasks/algorithm-lab:ro
       - ./data/backups:/inginious/backups:rw
       - ./data/logs:/inginious/logs:rw
     ports:
